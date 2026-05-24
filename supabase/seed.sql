@@ -1,0 +1,2 @@
+-- Seed data for local development.
+-- Populated in M3 once the schema is stable and testable.
