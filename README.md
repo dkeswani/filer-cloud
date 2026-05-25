@@ -15,15 +15,15 @@ plus the minimal web app required to create workspaces and manage tokens.
 
 ## Status
 
-| Milestone | Scope | Status |
-|---|---|---|
-| M1 | Repo scaffold, Supabase migration, CI, env docs | ✅ Complete |
-| M2 | GitHub OAuth, workspace creation, member management, token CRUD | Planned |
-| M3 | Ingestion API (`POST /v1/ingest`), diff, conflict detection | Planned |
-| M4 | Markdown generator, Inngest function, Supabase Storage | Planned |
-| M5 | GitHub Action (`filer-cloud-action`) | Planned |
-| M6 | MCP server, 5 tools | Planned |
-| M7 | Stripe billing, trial logic, launch | Planned |
+| Milestone | Scope                                                           | Status      |
+| --------- | --------------------------------------------------------------- | ----------- |
+| M1        | Repo scaffold, Supabase migration, CI, env docs                 | ✅ Complete |
+| M2        | GitHub OAuth, workspace creation, member management, token CRUD | Planned     |
+| M3        | Ingestion API (`POST /v1/ingest`), diff, conflict detection     | Planned     |
+| M4        | Markdown generator, Inngest function, Supabase Storage          | Planned     |
+| M5        | GitHub Action (`filer-cloud-action`)                            | Planned     |
+| M6        | MCP server, 5 tools                                             | Planned     |
+| M7        | Stripe billing, trial logic, launch                             | Planned     |
 
 ## Architecture
 
@@ -42,7 +42,7 @@ Two non-negotiable design rules:
 
 ## Getting started
 
-See [docs/getting-started.md](docs/getting-started.md) *(coming in M2)*.
+See [docs/getting-started.md](docs/getting-started.md) _(coming in M2)_.
 
 ## Environment variables
 
