@@ -13,9 +13,41 @@ For deeper queries, an MCP server exposes five tools. There is no graph viewer,
 no dashboard, no per-repo UI. The product is markdown files plus an MCP server
 plus the minimal web app required to create workspaces and manage tokens.
 
+## Status
+
+| Milestone | Scope | Status |
+|---|---|---|
+| M1 | Repo scaffold, Supabase migration, CI, env docs | ✅ Complete |
+| M2 | GitHub OAuth, workspace creation, member management, token CRUD | Planned |
+| M3 | Ingestion API (`POST /v1/ingest`), diff, conflict detection | Planned |
+| M4 | Markdown generator, Inngest function, Supabase Storage | Planned |
+| M5 | GitHub Action (`filer-cloud-action`) | Planned |
+| M6 | MCP server, 5 tools | Planned |
+| M7 | Stripe billing, trial logic, launch | Planned |
+
+## Architecture
+
+```
+Customer CI (filer/cli) → POST /v1/ingest → Postgres → Inngest → WORKSPACE-GRAPH.md
+                                                                         ↓
+                                                             Supervisory agent reads
+```
+
+Two non-negotiable design rules:
+
+1. **Markdown is the canonical output.** `WORKSPACE-GRAPH.md` is the artifact.
+   Postgres rows are an implementation detail with no user-facing surface.
+2. **The cloud never runs an LLM.** All extraction happens in customer environments.
+   The cloud ingests pre-validated JSON and generates markdown.
+
 ## Getting started
 
-See [docs/getting-started.md](docs/getting-started.md) for setup instructions.
+See [docs/getting-started.md](docs/getting-started.md) *(coming in M2)*.
+
+## Environment variables
+
+Copy `.env.example` to `.env.local` and fill in the values. See comments in that
+file for where to find each value.
 
 ## License
 
