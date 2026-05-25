@@ -87,10 +87,13 @@ async function cleanup(slugPrefix: string) {
 
 describe.skipIf(!RUN)('RLS: cross-workspace isolation', () => {
   const SLUG_PREFIX = 'test-rls-';
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let userA: { userId: string; client: any };
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let userB: { userId: string; client: any };
+  // SupabaseClient generic params vary between createClient overloads;
+  // use a structural type that captures the .from() surface we actually call.
+  type TestClient = {
+    from: (table: string) => ReturnType<ReturnType<typeof createClient>['from']>;
+  };
+  let userA: { userId: string; client: TestClient };
+  let userB: { userId: string; client: TestClient };
   let w1Id: string;
   let w2Id: string;
 
